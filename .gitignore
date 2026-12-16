@@ -1,0 +1,19 @@
+# Vendor firmware and everything made from it
+fw_v207/
+*.dat
+sn30_*.bin
+ghidra_v207/
+descriptors/
+build/
+
+# Tests, emulation and analysis helpers (kept on disk, not in the repository)
+tools/emu.py
+tools/verify_*.py
+tools/state_fields.py
+tools/dinput_motion_probe.py
+
+# Caches
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.venv/
