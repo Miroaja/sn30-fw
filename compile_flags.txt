@@ -1,0 +1,7 @@
+--target=thumbv7m-none-eabi
+-std=c17
+-ffreestanding
+-Isrc
+-Ibuild/v207/obj
+-Wall
+-Wextra
