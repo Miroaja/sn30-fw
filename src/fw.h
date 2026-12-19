@@ -88,4 +88,25 @@ FW_FUNCTION(fw_ticks_for_ms, SN30_TICKS_FOR_MS, uint32_t, (uint32_t milliseconds
 #define SYSTICK_VAL (*(volatile uint32_t *)0xe000e018u)
 #define SYSTICK_MS_COUNT (*(volatile uint32_t *)SN30_SYSTICK_MS)
 
+/* The SysTick interrupt (reload 359999) comes every 5 ms and the vendor counter at SN30_SYSTICK_MS counts these
+ * interrupts, not milliseconds. Measured on a unit: the timestamp of a report ran exactly 5 times too slow with
+ * 1000 us per count. */
+enum { SYSTICK_PERIOD_US = 5000 };
+
+/* Microseconds since power on, modulo 2^32 (it wraps after 71.6 minutes, and hosts subtract it as unsigned).
+ * The counter gives the whole periods, the SysTick value gives the part of the current period. */
+static inline uint32_t uptime_microseconds(void)
+{
+  uint32_t periods;
+  uint32_t value;
+  uint32_t reload;
+  do {
+    periods = SYSTICK_MS_COUNT;
+    value = SYSTICK_VAL;
+    reload = SYSTICK_LOAD;
+  } while (periods != SYSTICK_MS_COUNT);
+  const uint32_t into_period = (reload - value) * (uint32_t)SYSTICK_PERIOD_US / (reload + 1u);
+  return periods * (uint32_t)SYSTICK_PERIOD_US + into_period;
+}
+
 #endif

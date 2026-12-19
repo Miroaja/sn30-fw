@@ -36,20 +36,10 @@ static void put_int16(uint8_t *out, int16_t value)
   out[1] = (uint8_t)((uint16_t)value >> 8);
 }
 
-/* Unit: 5.333 microseconds. The SysTick interrupt counts milliseconds. */
+/* Unit: 5.333 microseconds. */
 static uint16_t sensor_timestamp(void)
 {
-  uint32_t milliseconds;
-  uint32_t value;
-  uint32_t reload;
-  do {
-    milliseconds = SYSTICK_MS_COUNT;
-    value = SYSTICK_VAL;
-    reload = SYSTICK_LOAD;
-  } while (milliseconds != SYSTICK_MS_COUNT);
-  const uint32_t into_tick = (reload - value) * 1000u / (reload + 1u);
-  const uint32_t microseconds = milliseconds * 1000u + into_tick;
-  return (uint16_t)((microseconds * 3u) >> 4);
+  return (uint16_t)((uptime_microseconds() * 3u) >> 4);
 }
 
 static void fill_motion(uint8_t *body)

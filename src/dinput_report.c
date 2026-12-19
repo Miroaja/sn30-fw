@@ -19,4 +19,13 @@ void dinput_force_extended(uint32_t buttons, uint32_t sticks, uint32_t extra)
   fw_send_input_report(buttons, sticks, extra);
 }
 
+/* The vendor clock for the timestamp of the report (FUN_080067cc) never goes back: it returns the larger of
+ * the new value and the last one. The new value is a 32 bit count of microseconds, so after 71.6 minutes it
+ * wraps, is smaller than the stored maximum for ever, and the timestamp stays fixed until the next power
+ * off. Hosts that integrate the gyroscope then have no time base. This clock wraps like the host expects. */
+uint32_t dinput_timestamp(void)
+{
+  return uptime_microseconds();
+}
+
 #endif

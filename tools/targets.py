@@ -131,6 +131,7 @@ V207 = Target(
         Hook("pairing_scan_buttons", 0x0800A624, (0x080077A6,)),
         Hook("pairing_settings_load", 0x08007E74, (0x08004504,)),
         Hook("dinput_force_extended", 0x08009310, (0x08006D44,)),
+        Hook("dinput_timestamp", 0x080067CC, (0x08006F46,)),
     ),
     motion=MotionModule(
         write_register=0x08004612,
